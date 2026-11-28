@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div id="login-page" class="page active">
+        <div class="form-container">
+            <img src="logo.png" alt="Smart Parking Logo" class="form-logo">
+            <h1>Smart Parking System</h1>
+            <h2>Welcome Back!</h2>
+            <input type="email" id="login-email" placeholder="Enter your Email" required>
+            <input type="password" id="login-password" placeholder="Enter your Password" required>
+            <button id="login-btn">Login</button>
+
+<p>Don't have an account? 
+    <a href="#" id="show-register-link">Register here</a>
+</p>
+
+<p class="admin-link">
+    <a href="admin_login.html">🔐 Login as Admin</a>
+</p>
+        </div>
+    </div>
+
+    <div id="register-page" class="page">
+        <div class="form-container">
+            <img src="logo.png" alt="Smart Parking Logo" class="form-logo">
+            <h1>Create Account</h1>
+            <h2>Get started with Smart Parking</h2>
+            <input type="text" id="register-name" placeholder="Full Name" required>
+            <input type="email" id="register-email" placeholder="Email Address" required>
+            <input type="text" id="register-vehicle" placeholder="Vehicle Number (e.g., MH 15 AB 1234)" required>
+            <input type="password" id="register-password" placeholder="Create Password" required>
+            <button id="register-btn">Create Account</button>
+            <p>Already have an account? <a href="#" id="show-login-link">Login here</a></p>
+        </div>
+    </div>
+
+    <div id="dashboard-page" class="page">
+        <aside class="sidebar">
+            <div class="sidebar-logo-container">
+                <img src="logo.png" alt="Smart Parking Logo" class="sidebar-logo">
+            </div>
+            <h3>Smart Parking</h3>
+            <nav>
+                <ul>
+                    <li id="book-slot-link" class="active-link"><a href="#">🅿️ Book a Slot</a></li>
+                    <li id="profile-link"><a href="#">👤 Profile</a></li>
+                    <li id="my-bookings-link"><a href="#">📋 My Bookings</a></li>
+                    <li><a href="#" id="logout-btn">🚪 Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h2>Welcome, <span id="user-name-display">User</span>!</h2>
+            </header>
+
+            <div id="booking-view">
+                <p>Please select an available parking slot below.</p>
+                <div id="slot-container" class="slot-grid"></div>
+                <div id="booking-section" class="hidden">
+                    <h3>Booking Details</h3>
+                    <p>Selected Slot: <b id="selected-slot-text">--</b></p>
+                    <div class="pricing-options">
+                        <label><input type="radio" name="charge-type" value="daily" checked> Day-wise (₹100/day)</label>
+                        <label><input type="radio" name="charge-type" value="monthly"> Monthly (₹2500/month)</label>
+                    </div>
+                    <h4>Total Amount: <span id="total-charge-text">₹100</span></h4>
+                    <button id="proceed-to-payment-btn">Proceed to Payment</button>
+                </div>
+            </div>
+
+            <div id="profile-view" class="hidden">
+                <h2>My Profile</h2>
+                <div class="profile-card">
+                    <p><strong>Name:</strong> <span id="profile-name"></span></p>
+                    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                    <p><strong>Vehicle Number:</strong> <span id="profile-vehicle"></span></p>
+                </div>
+            </div>
+
+            <div id="my-bookings-view" class="hidden">
+                <h2>My Bookings</h2>
+                <div id="bookings-list-container">
+                    </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content">
+           <span class="close-btn">&times;</span>
+           <h3>Scan to Complete Payment</h3>
+           <p>Please use any UPI app to scan the QR code.</p>
+           <div id="qrcode-container"></div>
+           <p>After paying, click the button below to confirm.</p>
+           <button id="confirm-payment-btn">I Have Paid</button>
+           <p id="payment-status" class="hidden"></p>
+        </div>
+    </div>
+   
+    <div id="receipt-modal" class="modal hidden">
+       <div class="modal-content">
+           <span class="close-btn-receipt">&times;</span>
+           <h2>Payment Successful! ✅</h2>
+           <h3>Your Parking Receipt</h3>
+           <div class="receipt-details">
+               <p><strong>Slot Number:</strong> <span id="receipt-slot"></span></p>
+               <p><strong>Vehicle Number:</strong> <span id="receipt-vehicle"></span></p>
+               <p><strong>Duration:</strong> <span id="receipt-duration"></span></p>
+               <p><strong>Amount Paid:</strong> <span id="receipt-amount"></span></p>
+               <p><strong>Transaction ID:</strong> <span id="receipt-tid"></span></p>
+               <p><strong>Date:</strong> <span id="receipt-date"></span></p>
+           </div>
+           <button class="print-btn" onclick="window.print()">Print Receipt</button>
+       </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
